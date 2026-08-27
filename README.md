@@ -1,3 +1,22 @@
+> **Fork notice**
+>
+> This is a fork of [ANL-CESAR/XSBench](https://github.com/ANL-CESAR/XSBench) that adds an
+> **MT-3000 (Matrix-3000) DSP backend** under [`mt3000/`](mt3000/).
+>
+> - **Upstream base:** commit [`ba08e52`](https://github.com/ANL-CESAR/XSBench/commit/ba08e5221af6106252b866e50ea123c69d31a4e2) (2024-03-11)
+> - **What is new:** the `mt3000/` directory only. Every other directory is unmodified upstream code.
+> - **Why MT-3000 is different:** its memory hierarchy is *software managed*, with no hardware cache
+>   backing the DSP acceleration cores. Data must be staged explicitly via DMA across
+>   AM (768 KB/array) / SM (64 KB/array) / GSM (6 MB/cluster) / HBSM (48 MB/cluster) / DDR.
+>   This makes the cross-section lookup kernel — with its irregular, binary-search-driven access
+>   pattern — a demanding target for memory-access optimization.
+> - **License:** unchanged. All original XSBench code and the Argonne National Laboratory
+>   copyright are retained; see [LICENSE](LICENSE).
+> - **Citation:** please cite the original XSBench paper (Tramm et al., PHYSOR 2014; see
+>   [Citing XSBench](#citing-xsbench)) in addition to any reference to this port.
+
+---
+
 ![XSBench](docs/img/logo.png)
 
 [![Latest Github release](https://img.shields.io/github/release/ANL-CESAR/XSBench.svg)](https://github.com/ANL-CESAR/XSBench/releases/latest)
@@ -56,6 +75,13 @@ This version of XSBench is written in SYCL, and can be used for CPU, GPU, FPGA, 
 
 5. **XSBench/hip**
 This version of XSBench is written in HIP for use with GPU architectures. This version is derived from CUDA using an automatic conversion tool with only a few small manual changes.
+
+6. **XSBench/mt3000** *(added by this fork, not part of upstream XSBench)*
+This version targets the MT-3000 (Matrix-3000) heterogeneous DSP processor using the `hthreads`
+programming model and the `m3cc` cross compiler. Unlike the GPU backends, MT-3000 provides no
+hardware cache for its acceleration cores: every byte must be staged explicitly through DMA into
+on-chip AM/SM scratchpad memory. See [`mt3000/README.md`](mt3000/README.md) for build
+instructions and porting notes.
 
 ## Compilation
 

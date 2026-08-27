@@ -1,0 +1,12 @@
+# Build products
+xsbench
+*.dev.o
+*.dev.out
+*.dev.dat
+
+# Host analysis tools are rebuilt on demand; see the build line in each source
+tools/cache_sim
+tools/probe
+
+# macOS debug bundles
+*.dSYM/
